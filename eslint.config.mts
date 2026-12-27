@@ -1,23 +1,10 @@
-import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import prettierPlug from 'eslint-plugin-prettier/recommended';
+import simpleImportSort from 'eslint-plugin-simple-import-sort';
+
 import withNuxt from './.nuxt/eslint.config.mjs';
 
 export default withNuxt({
-  files: [
-    // "./assets/**/*.css",
-    './composables/**/*.{ts,tsx}',
-    './components/**/*.{vue,ts,tsx}',
-    './layouts/**/*.vue',
-    './pages/**/*.vue',
-    './stores/**/*.ts',
-    './server/**/*.ts',
-    './nuxt.config.ts',
-    './app.config.ts',
-    './eslint.config.{mjs,js,cjs}',
-    './app.vue',
-    './error.vue',
-    './layers/**/*.{ts,vue}',
-  ],
+  files: ['**/*.{ts,mts,vue}'],
   rules: {
     'no-console': 'warn',
     'no-warning-comments': [
@@ -37,6 +24,8 @@ export default withNuxt({
     eqeqeq: ['error', 'always'], // Require strict === and !==
     'no-eval': 'error', // Ban eval()
     'no-implied-eval': 'error', // Ban implicit eval strings
+    'simple-import-sort/imports': 'error',
+    'simple-import-sort/exports': 'error',
   },
 })
   .prepend(prettierPlug, {
@@ -55,7 +44,6 @@ export default withNuxt({
         trailingComma: 'es5',
       },
     ],
-    'simple-import-sort': 'error',
   })
   .override('nuxt/typescript/rules', {
     rules: {

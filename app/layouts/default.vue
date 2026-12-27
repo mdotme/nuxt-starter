@@ -31,7 +31,7 @@ const items = computed<NavigationMenuItem[]>(() => [
       <UNavigationMenu :items="items" />
     </UHeader>
 
-    <NuxtPage />
+    <slot />
 
     <footer>Some copyright things</footer>
   </div>

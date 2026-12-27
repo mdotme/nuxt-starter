@@ -1,0 +1,7 @@
+shamefullyHoist: true
+
+allowBuilds:
+  '@tailwindcss/oxide': false
+  esbuild: false
+  unrs-resolver: false
+  vue-demi: true

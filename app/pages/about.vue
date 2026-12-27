@@ -1,12 +1,10 @@
 <script lang="ts" setup>
-const mainStore = useMainStore();
+const count = useState('count', () => 0);
 </script>
 
 <template>
   <div>
     <h1>I'm about page</h1>
-    <UButton size="xl" @click="mainStore.increase()">
-      Count: {{ mainStore.count }}
-    </UButton>
+    <UButton size="xl" @click="count++"> Count: {{ count }} </UButton>
   </div>
 </template>

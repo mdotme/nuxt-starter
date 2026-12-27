@@ -1,29 +1,27 @@
 <script lang="ts" setup>
-const route = useRoute();
-const api = useApi();
+interface Todo {
+  userId: number;
+  id: number;
+  title: string;
+  completed: boolean;
+}
 
-const asyncKey = computed(() => `todo-single-${route.params.id}`);
-const { data, error } = await useAsyncData(asyncKey, () =>
-  api.get<{
-    userId: number;
-    id: number;
-    title: string;
-    completed: boolean;
-  }>(`/todos/${route.params.id}`)
+const route = useRoute();
+
+const { data: todo, error } = await useApiFetch<Todo>(
+  () => `/todos/${route.params.id}`
 );
 if (error.value) {
   showError({
-    statusCode: 404,
+    status: 404,
   });
 }
 
 useSeoMeta({
-  title: data.value?.title,
+  title: () => todo.value?.title,
 });
 </script>
 
 <template>
-  <pre>
-    {{ data }}
-  </pre>
+  <pre>{{ todo }}</pre>
 </template>
